@@ -15,14 +15,16 @@
 
   CHANGELOG
 
-  VERSION 1
+  VERSION 1.0.1
   / Changes made
-  // Made arrow function more stable
-  // I forgot
-
+  // Made toShortScientific debug prints optional below
 ]]
 
 --Config--
+
+-- RIGHT HERE!!
+local tSSDebug = false -- see line 1182 :)
+
 local NAN = 0/0 -- NAN constant.
 local INF = 2e308 -- INF constant.
 local paraForCorrect = 2 -- Amount of loops in errorcorrect (keep 2).
@@ -1187,11 +1189,13 @@ function ree.toShortScientific(x)
 	end
 	local x1 = x[1]
 	local x2 = x[2]
-	for k, v  in pairs(x2) do
-	    print("key ", k ,  "type", type(v), "value", tostring(v))
+	if tSSDebug = true then
+		for k, v  in pairs(x2) do
+		    print("key ", k ,  "type", type(v), "value", tostring(v))
+		end
+	
+	   print(x1, x2, x)
 	end
-
-   print(x1, x2, x)
 	return string.rep("e", x2[2]) .. short(ree.toBigNum(x2[1]))
 end
 
